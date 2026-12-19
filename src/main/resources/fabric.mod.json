@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "hotbarmod",
+	"version": "${version}",
+	"name": "Hotbar Mod",
+	"description": "Use the creative saved hotbars in Survival. Hold C + tap 1-9 to save, hold X + tap 1-9 to load. Client-side only.",
+	"authors": ["Chrisser"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["com.chrisser.hotbarmod.HotbarMod"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
