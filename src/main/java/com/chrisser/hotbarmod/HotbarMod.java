@@ -87,10 +87,23 @@ public class HotbarMod implements ClientModInitializer {
 			Path f = file();
 			Files.createDirectories(f.getParent());
 			Files.writeString(f, GSON.toJson(root), StandardCharsets.UTF_8);
+			syncToVanilla(mc, player, slot);
 			status(player, "Hotbar " + (slot + 1) + " saved");
 		} catch (IOException e) {
 			LOGGER.error("Could not save hotbars", e);
 			status(player, "Could not save hotbar (see log)");
+		}
+	}
+
+	/** Also writes the slot into vanilla's own saved hotbars (hotbar.nbt) so Creative mode shows it too. */
+	private static void syncToVanilla(Minecraft mc, LocalPlayer player, int slot) {
+		try {
+			var manager = mc.getHotbarManager();
+			var vanillaHotbar = manager.get(slot);
+			vanillaHotbar.storeFrom(player.getInventory(), mc.level.registryAccess());
+			manager.save();
+		} catch (Exception e) {
+			LOGGER.error("Could not sync to vanilla hotbar.nbt", e);
 		}
 	}
 
